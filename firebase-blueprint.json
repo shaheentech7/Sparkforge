@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile and SparkForge tutorial progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "completedTutorialIds": {
+          "type": "array",
+          "description": "Completed interactive tutorial module IDs (max 12)."
+        },
+        "walkthroughStep": {
+          "type": "number",
+          "description": "Current 5-minute walkthrough step index (0..10)."
+        },
+        "achievementsUnlocked": {
+          "type": "array",
+          "description": "Unlocked creator achievement IDs (max 12)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "completedTutorialIds",
+        "walkthroughStep",
+        "achievementsUnlocked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudProject": {
+      "title": "Cloud Game Project",
+      "description": "A user-owned 2D or 3D SparkForge project synced across devices.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "dimension": {
+          "type": "string",
+          "enum": ["2d", "3d"]
+        },
+        "mode2d": {
+          "type": "string",
+          "enum": ["platformer", "topdown", "runner"]
+        },
+        "sceneCount": {
+          "type": "number"
+        },
+        "projectData": {
+          "type": "object",
+          "description": "Complete SparkProject structured map stored natively in Firestore."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "description",
+        "dimension",
+        "mode2d",
+        "sceneCount",
+        "projectData",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile and tutorial progress readable and writable only by the matching user."
+    },
+    "/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/CloudProject"
+      },
+      "description": "User-owned SparkForge projects isolated per ownerId for cross-device cloud sync."
+    }
+  }
+}
